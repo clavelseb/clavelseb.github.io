@@ -12,9 +12,15 @@
   header img { width: 260px; max-width: 70%; display: block; margin-bottom: 8px; }
   h1 { font-size: 30px; margin: 18px 0 4px; }
   h2 { font-size: 20px; margin: 32px 0 6px; color: var(--accent); }
+  h3 { font-size: 17px; margin: 20px 0 4px; }
   p, li { color: var(--ink); }
   .meta { color: var(--soft); font-size: 15px; }
   .box { border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; background: #121a24; }
+  .data { border: 1px solid var(--line); border-radius: 12px; padding: 4px 18px 12px; background: #121a24; margin: 14px 0; }
+  .data dl { margin: 0; display: grid; grid-template-columns: 9.5em 1fr; gap: 4px 14px; }
+  .data dt { color: var(--soft); font-size: 15px; padding-top: 2px; }
+  .data dd { margin: 0; }
+  @media (max-width: 560px) { .data dl { grid-template-columns: 1fr; } .data dt { padding-top: 8px; } }
   a { color: var(--accent); }
   footer { margin-top: 48px; color: var(--soft); font-size: 14px; }
   .word { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-weight: 900; line-height: 1; }
@@ -27,46 +33,85 @@
 <main>
 <header><a href="index.html" style="text-decoration:none"><div class="word"><span class="sq">SQUASH</span><span class="vr"><b>VR</b> TRAINER</span></div></a></header>
 <h1>Privacy policy</h1>
-<p class="meta">Squash VR Trainer for Meta Quest · made by Sebastien Clavel · last updated 9 December 2026</p>
+<p class="meta">Squash VR Trainer for Meta Quest · made by Sebastien Clavel · last updated 19 December 2026</p>
 
 <div class="box">
-<p><strong>In short:</strong> Squash VR Trainer does not collect your personal data. It has no accounts, no ads and no analytics, and it does not ask for internet access. What it keeps (your settings and your training history) stays on your headset, and you can delete it at any time by uninstalling the app.</p>
+<p><strong>In short:</strong> Squash VR Trainer has no accounts, no ads and no analytics, and it does not have internet access. To be sold on the Meta Horizon Store it uses two features of the Meta Horizon platform, <strong>User ID</strong> and <strong>User Age Group</strong>, on your headset only, as explained below. Your settings and training history also stay on your headset. Nothing is sent to us or to anyone else. You can delete your data yourself, or ask us to help, at any time (see <a href="#delete">Deleting your data</a>).</p>
 </div>
 
 <h2>Who we are</h2>
 <p>Squash VR Trainer is made by Sebastien Clavel, who is responsible for this policy. For any question about it, or about your data, write to <a href="mailto:clavel.s@gmail.com">clavel.s@gmail.com</a>.</p>
 
-<h2>What the app stores, and where</h2>
-<p>The app keeps the following in its own storage on your headset. It is never sent to us or to anyone else.</p>
-<ul>
-  <li><strong>Your settings:</strong> for example your racquet hand, grip, coach, sound and display choices.</li>
-  <li><strong>Your training history:</strong> the drills and fights you finish, with their date, scores, shot results and habits (such as how far back to the T you got), so that the History page can chart your progress.</li>
-  <li><strong>Your heart rate, if you choose to connect a heart-rate device</strong> (see below): each drill's average and highest heart rate, in your history.</li>
-</ul>
+<h2>What data the app processes, and why</h2>
 
-<h2>Heart rate (optional)</h2>
-<p>If you turn on Heart rate and connect a watch or chest strap that broadcasts it over Bluetooth, the app reads your heart rate from that device to show it on the court's back wall during play, and keeps each drill's average and highest in your history on the headset. The app uses Bluetooth only to find and connect to heart-rate devices, and does not use your location. You can turn this off at any time in Settings, Heart rate.</p>
+<div class="data">
+<h3>1. User ID (a Meta Horizon platform feature)</h3>
+<dl>
+  <dt>What it is</dt><dd>The ID of the Meta account signed in on the headset.</dd>
+  <dt>When</dt><dd>Each time the app starts.</dd>
+  <dt>How it is used</dt><dd>Only for Meta's ownership check (the entitlement check): the Meta Horizon platform uses your User ID to confirm that the account on the headset bought the app. If it did not, the app closes. The app itself never reads, displays, saves or sends your User ID, and does not link it to anything else.</dd>
+  <dt>Kept</dt><dd>Not kept by the app.</dd>
+</dl>
+</div>
+
+<div class="data">
+<h3>2. User Age Group (a Meta Horizon platform feature)</h3>
+<dl>
+  <dt>What it is</dt><dd>Your account's age group, as Meta gives it: child, teen, adult, or unknown. Not your date of birth or exact age.</dd>
+  <dt>When</dt><dd>Once each time the app starts.</dd>
+  <dt>How it is used</dt><dd>Meta asks apps to check the age group so that they can treat younger users appropriately. Squash VR Trainer is meant for people aged 13 and over, and it has no social features, chat, multiplayer, purchases or ads, so today it changes nothing because of the age group. If the app ever needs to adapt to an age group (for example, to turn a feature off for younger users), it will do so on the headset only, and this policy will say so first.</dd>
+  <dt>Kept</dt><dd>Only in the headset's memory while the app runs. The app never saves it, sends it anywhere or shares it.</dd>
+</dl>
+</div>
+
+<div class="data">
+<h3>3. Your settings</h3>
+<dl>
+  <dt>What it is</dt><dd>Your choices in the app, for example your racquet hand, grip, coach, sound and display choices.</dd>
+  <dt>How it is used</dt><dd>To remember your choices from one session to the next.</dd>
+  <dt>Kept</dt><dd>In the app's storage on your headset, until you delete it.</dd>
+</dl>
+</div>
+
+<div class="data">
+<h3>4. Your training history</h3>
+<dl>
+  <dt>What it is</dt><dd>The drills and rallies you finish, with their date, scores, shot results and habits (such as how far back to the T you got).</dd>
+  <dt>How it is used</dt><dd>To give you feedback and to chart your progress on the History page.</dd>
+  <dt>Kept</dt><dd>In the app's storage on your headset, until you delete it.</dd>
+</dl>
+</div>
+
+<div class="data">
+<h3>5. Your heart rate (optional)</h3>
+<dl>
+  <dt>What it is</dt><dd>Your heart rate, only if you turn on Heart rate and connect a watch or chest strap that broadcasts it over Bluetooth.</dd>
+  <dt>How it is used</dt><dd>Shown on the court's back wall during play, and each drill's average and highest heart rate added to your training history. The app uses Bluetooth only to find and connect to heart-rate devices, and does not use your location. You can turn this off at any time in Settings, Heart rate.</dd>
+  <dt>Kept</dt><dd>In your training history on your headset, until you delete it.</dd>
+</dl>
+</div>
+
+<h2>What we never do</h2>
+<p>We do not receive any of this data: the app has no internet access, so nothing leaves your headset. We do not sell, share or transfer data, and we do not use it for advertising, profiling or tracking.</p>
 
 <h2>The Meta Horizon platform</h2>
-<p>When the app starts, it asks the Meta Horizon platform two things: whether you own the app (Meta's ownership check, which stops copies that were not bought on the Store), and your account's age group (Meta's age category check). Meta answers these under its own privacy policy. The app keeps the age group only in memory while it runs, does not store or share it, and changes nothing because of it. Your use of the headset and of the Meta Horizon Store is covered by <a href="https://www.meta.com/legal/privacy-policy/">Meta's privacy policy</a>.</p>
+<p>Your User ID and User Age Group come from your Meta account, which Meta manages under its own privacy policy. Your use of the headset and of the Meta Horizon Store is covered by <a href="https://www.meta.com/legal/privacy-policy/">Meta's privacy policy</a>.</p>
 
-<h2>How the data is used</h2>
-<p>Only to run the game on your headset: to remember your settings, to give you feedback on your shots and to show your progress. It is not used for advertising, profiling or anything else.</p>
-
-<h2>Sharing</h2>
-<p>We do not receive your data, so we do not sell, share or transfer it.</p>
-
-<h2>Deleting your data</h2>
-<p>Everything the app keeps is on your headset, and you can delete it yourself at any time, wherever you live and at no cost:</p>
+<h2 id="delete">Deleting your data</h2>
+<p>You can delete your data, or ask us to, at any time, wherever you live and at no cost.</p>
+<h3>Delete it yourself, on your headset</h3>
 <ol>
   <li>On your headset, open your Library.</li>
   <li>Find Squash VR Trainer, open its menu (the three dots) and choose Uninstall.</li>
-  <li>Uninstalling deletes the app's settings and training history from the headset.</li>
+  <li>Uninstalling deletes everything the app keeps: your settings, your training history and your heart-rate records. The app never saves your User ID or User Age Group, so there is nothing more to delete.</li>
 </ol>
-<p>We hold no copy of your data, so there is nothing to delete on our side. If you have any question about deletion, or want us to confirm it, write to <a href="mailto:clavel.s@gmail.com">clavel.s@gmail.com</a> and we will answer within 30 days.</p>
+<h3>Ask us to delete it</h3>
+<p>Write to <a href="mailto:clavel.s@gmail.com?subject=Squash%20VR%20Trainer%3A%20delete%20my%20data">clavel.s@gmail.com</a> with the subject "Squash VR Trainer: delete my data". We will answer within 30 days. We do not hold a copy of any of your data (not your User ID, your User Age Group, your settings or your training history), so we will confirm this and help you delete what is on your headset. We delete your email once we have answered it.</p>
+<h3>Data held by Meta</h3>
+<p>Your Meta account, including your account's ID and age information, is held by Meta. To see, download or delete it, use your Meta account settings, as described in <a href="https://www.meta.com/legal/privacy-policy/">Meta's privacy policy</a>.</p>
 
 <h2>Children</h2>
-<p>Squash VR Trainer is meant for people aged 13 and over, and it does not knowingly collect data from anyone.</p>
+<p>Squash VR Trainer is meant for people aged 13 and over. It checks the account's age group as Meta requires, as described above. It sends no data off the headset, for anyone, children included.</p>
 
 <h2>Changes to this policy</h2>
 <p>If the app ever starts to handle data differently, this page will be updated first, with its date above.</p>
