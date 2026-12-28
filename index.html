@@ -115,7 +115,7 @@ p { margin: 0; }
 .mark-sq { display: block; font-size: clamp(54px, 8.4vw, 118px); letter-spacing: -0.005em; background: var(--sq); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .mark-vt { display: block; font-size: clamp(19px, 2.95vw, 41px); letter-spacing: 0.4em; margin-top: 0.38em; color: #eceff4; white-space: nowrap; }
 .mark-vr { background: var(--vr); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.hero-lead { font-size: clamp(18px, 1.55vw, 21px); line-height: 1.5; max-width: 33em; margin-top: 30px; color: #d5dbe3; }
+.hero-lead { text-wrap: balance; font-size: clamp(18px, 1.55vw, 21px); line-height: 1.5; max-width: 33em; margin-top: 30px; color: #d5dbe3; }
 .hero-go { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 26px; margin-top: 30px; }
 .hero-go a.more { font-weight: 600; color: #eceff4; text-underline-offset: 4px; }
 .hero-for { margin-top: 22px; font-size: 15px; color: #9aa6b4; }
@@ -137,9 +137,12 @@ p { margin: 0; }
 
 /* ---- on the wall */
 .part { padding: clamp(64px, 9vw, 112px) 0; }
-.trailer { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 12fr); gap: clamp(24px, 5vw, 64px); align-items: center; }
-.trailer video { width: 100%; background: var(--navy); }
-.trailer p.yt { margin-top: 22px; }
+.films { display: grid; grid-template-columns: minmax(0, 256fr) minmax(0, 81fr); gap: 24px; margin-top: 36px; }
+.films figure { margin: 0; }
+.films video, .films iframe { display: block; width: 100%; height: auto; border: 0; background: var(--navy); }
+.films video { aspect-ratio: 16 / 9; }
+.films iframe { aspect-ratio: 9 / 16; }
+.films figcaption { margin-top: 10px; font-size: 15px; color: var(--mute); }
 .link { font-weight: 600; text-underline-offset: 4px; text-decoration-thickness: 2px; text-decoration-color: var(--line); }
 
 .feat { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 5vw, 64px); align-items: center; margin-top: clamp(48px, 7vw, 88px); }
@@ -199,14 +202,15 @@ footer { background: var(--navy); color: #9aa6b4; font-size: 14px; padding: 36px
 .foot .tee { margin-left: auto; font: 800 14px/1 var(--display); letter-spacing: 0.04em; }
 .fine { margin-top: 18px; max-width: 78ch; }
 
+@media (max-width: 960px) { .tin-by { display: none; } }
 @media (max-width: 860px) {
   .hero-in { grid-template-columns: 1fr; min-height: 0; }
   .hero-pic { order: -1; height: 62vw; max-height: 420px; }
   .hero-pic img { object-position: 30% 12%; }
   .hero-pic::before { inset: auto 0 0 0; width: auto; height: 34%; background: linear-gradient(0deg, var(--navy), rgba(13, 17, 23, 0)); }
   .hero-text { padding: 8px 22px 48px; }
-  .tin-by { display: none; }
-  .trailer, .feat, .feat:nth-of-type(even), .play-in { grid-template-columns: 1fr; }
+  .films, .feat, .feat:nth-of-type(even), .play-in { grid-template-columns: 1fr; }
+  .films iframe { max-width: 360px; }
   .feat:nth-of-type(even) .feat-pic { order: 0; }
   .courts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .facts { grid-template-columns: 1fr; }
@@ -233,7 +237,7 @@ footer { background: var(--navy); color: #9aa6b4; font-size: 14px; padding: 36px
     <div class="hero-text">
       <img class="hero-icon" src="squash-vr-trainer-logo.webp" width="400" height="400" alt="">
       <h1 class="mark"><span class="mark-sq">Squash</span> <span class="mark-vt"><span class="mark-vr">VR</span> Trainer</span></h1>
-      <p class="hero-lead">Squash in VR for Meta Quest. Step onto a full-size court with a ball that plays like the real one, and a coach who feeds you every ball, rallies with you and rates each shot.</p>
+      <p class="hero-lead">Proper squash ghosting and drills: enjoy every session, and take a better game back to the real court.</p>
       <p class="hero-go"><a class="get" href="https://www.meta.com/experiences/squash-vr-trainer/1583295856939063/">Get it on the Meta Horizon Store</a> <a class="more" href="#trailer">Watch the trailer</a></p>
       <p class="hero-for">For Meta Quest 3, Meta Quest 3S, Meta Quest Pro and Meta Quest 2.</p>
     </div>
@@ -258,16 +262,22 @@ footer { background: var(--navy); color: #9aa6b4; font-size: 14px; padding: 36px
 
 <main>
 <section class="part" id="trailer">
-  <div class="wrap trailer">
-    <div>
-      <h2>See it played</h2>
-      <p class="lead">A minute and a half in the headset: the drills, the rallies against the coach, and the courts.</p>
-      <p class="yt"><a class="link" href="https://www.youtube.com/@SquashVRTrainer/shorts">More videos on YouTube</a></p>
+  <div class="wrap">
+    <h2>See it played</h2>
+    <p class="lead">Squash in VR for Meta Quest. Step onto a full-size court with a ball that plays like the real one, and a coach who feeds you every ball, rallies with you and rates each shot.</p>
+    <div class="films">
+      <figure>
+        <video controls playsinline preload="none" poster="squash-vr-trainer-trailer.jpg" width="1280" height="720" aria-label="Squash VR Trainer trailer">
+          <source src="squash-vr-trainer-trailer.mp4" type="video/mp4">
+          <a href="squash-vr-trainer-trailer.mp4">Download the trailer</a>
+        </video>
+        <figcaption>The trailer. <a class="link" href="https://www.youtube.com/@SquashVRTrainer/shorts">More videos on YouTube</a></figcaption>
+      </figure>
+      <figure>
+        <iframe src="https://www.youtube-nocookie.com/embed/JtNYDXyRy7s?rel=0&amp;playsinline=1" title="Squash nick shot drills in Squash VR Trainer" width="360" height="640" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe>
+        <figcaption><a class="link" href="https://www.youtube.com/shorts/JtNYDXyRy7s">Nick shot drills</a></figcaption>
+      </figure>
     </div>
-    <video controls playsinline preload="none" poster="squash-vr-trainer-trailer.jpg" width="1280" height="720" aria-label="Squash VR Trainer trailer">
-      <source src="squash-vr-trainer-trailer.mp4" type="video/mp4">
-      <a href="squash-vr-trainer-trailer.mp4">Download the trailer</a>
-    </video>
   </div>
 </section>
 
