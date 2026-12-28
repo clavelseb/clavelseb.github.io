@@ -3,53 +3,408 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Squash VR Trainer for Meta Quest</title>
-<meta name="description" content="Squash practice on a regulation court, with a coach who feeds you every ball and tells you how you did.">
+<title>Squash VR Trainer: squash in VR for Meta Quest</title>
+<meta name="description" content="A VR squash game for Meta Quest 3, 3S, Pro and 2. A full-size court, real ball physics, and a coach who feeds you, rallies with you and rates every shot.">
+<link rel="canonical" href="https://squashvrtrainer.com/">
+<meta name="theme-color" content="#0d1117">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Squash VR Trainer">
+<meta property="og:title" content="Squash VR Trainer: squash in VR for Meta Quest">
+<meta property="og:description" content="A full-size court, real ball physics, and a coach who feeds you, rallies with you and rates every shot.">
+<meta property="og:url" content="https://squashvrtrainer.com/">
+<meta property="og:image" content="https://squashvrtrainer.com/squash-vr-trainer.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Squash VR Trainer: the coach on the Club court">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="squash-vr-trainer-coach.webp" fetchpriority="high">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "VideoGame",
+ "name": "Squash VR Trainer",
+ "url": "https://squashvrtrainer.com/",
+ "description": "A VR squash game for Meta Quest 3, 3S, Pro and 2. A full-size court, real ball physics, and a coach who feeds you, rallies with you and rates every shot.",
+ "image": "https://squashvrtrainer.com/squash-vr-trainer.jpg",
+ "genre": [
+  "Sports",
+  "Simulation"
+ ],
+ "playMode": "SinglePlayer",
+ "applicationCategory": "Game",
+ "gamePlatform": [
+  "Meta Quest 3",
+  "Meta Quest 3S",
+  "Meta Quest Pro",
+  "Meta Quest 2"
+ ],
+ "operatingSystem": "Meta Horizon OS",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "name": "Sebastien Clavel"
+ },
+ "publisher": {
+  "@type": "Person",
+  "name": "Sebastien Clavel"
+ },
+ "offers": {
+  "@type": "Offer",
+  "price": "19.99",
+  "priceCurrency": "USD",
+  "availability": "https://schema.org/InStock",
+  "url": "https://www.meta.com/experiences/squash-vr-trainer/1583295856939063/"
+ },
+ "trailer": {
+  "@type": "VideoObject",
+  "name": "Squash VR Trainer trailer",
+  "description": "The drills, the rallies against the coach and the courts of Squash VR Trainer, filmed in the headset.",
+  "thumbnailUrl": "https://squashvrtrainer.com/squash-vr-trainer-trailer.jpg",
+  "contentUrl": "https://squashvrtrainer.com/squash-vr-trainer-trailer.mp4",
+  "uploadDate": "2026-12-28T00:00:00+10:00",
+  "duration": "PT1M37S"
+ },
+ "sameAs": [
+  "https://www.meta.com/experiences/squash-vr-trainer/1583295856939063/",
+  "https://www.youtube.com/@SquashVRTrainer"
+ ]
+}
+</script>
 <style>
-  :root { --bg: #0d1117; --ink: #e8edf3; --soft: #a9b4c2; --accent: #2fe0b5; --line: #243041; }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  main { max-width: 860px; margin: 0 auto; padding: 36px 22px 64px; }
-  .logo { width: 420px; max-width: 90%; display: block; margin: 0 auto 10px; }
-  .tag { text-align: center; color: var(--soft); font-size: 19px; margin: 0 0 28px; }
-  .shot { width: 100%; border-radius: 14px; border: 1px solid var(--line); display: block; }
-  h2 { font-size: 21px; margin: 34px 0 8px; color: var(--accent); }
-  ul { padding-left: 22px; }
-  li { margin: 6px 0; }
-  .box { border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; background: #121a24; }
-  a { color: var(--accent); }
-  footer { margin-top: 48px; color: var(--soft); font-size: 14px; text-align: center; }
-  .word { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-weight: 900; line-height: 1; }
-  .word .sq { display: block; font-size: 54px; letter-spacing: 1px; background: linear-gradient(90deg, #2fe0b5, #27c3e6); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .word .vr { display: block; font-size: 22px; letter-spacing: 7px; color: #e8edf3; margin-top: 4px; }
-  .word .vr b { color: #ff6a3d; }
+/* Montserrat ExtraBold, cut down to English letters: (c) The Montserrat Project Authors, SIL Open Font License 1.1, https://openfontlicense.org */
+@font-face { font-family: "Montserrat"; font-weight: 800; font-style: normal; font-display: swap; src: url(data:font/woff2;base64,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) format("woff2"); }
+:root {
+  --navy: #0d1117;      /* the logo's ground */
+  --wall: #f5f6f7;      /* a court's wall */
+  --ink: #101820;
+  --mute: #55616d;
+  --line: #e3262b;      /* a court's lines */
+  --maple: #f3c57c;     /* its floor */
+  --sq: linear-gradient(90deg, #00f4a3, #00d1e6);
+  --vr: linear-gradient(90deg, #f47829, #f22f67);
+  --display: "Montserrat", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --text: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { margin: 0; background: var(--wall); color: var(--ink); font: 17px/1.6 var(--text); -webkit-text-size-adjust: 100%; }
+img, video { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+a:focus-visible, summary:focus-visible, video:focus-visible { outline: 3px solid #00d1e6; outline-offset: 3px; }
+h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -0.01em; line-height: 1.1; margin: 0; }
+h2 { font-size: clamp(30px, 4.2vw, 46px); }
+h3 { font-size: clamp(22px, 2.4vw, 27px); }
+p { margin: 0; }
+.wrap { width: min(1120px, 100% - 44px); margin-inline: auto; }
+.lead { font-size: 19px; color: var(--mute); max-width: 58ch; margin-top: 16px; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 12px; top: 12px; z-index: 20; background: #fff; padding: 8px 12px; }
+
+/* the way to the store: the same words everywhere */
+.get { display: inline-block; font: 800 17px/1 var(--display); text-decoration: none; color: #04211a; background: var(--sq); padding: 18px 24px; border-radius: 4px; }
+.get:hover { filter: brightness(1.08); }
+
+/* ---- the top: the cover art, as text */
+.hero { background: var(--navy); color: #eceff4; border-bottom: 8px solid var(--line); overflow: hidden; }
+.hero-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); align-items: stretch; min-height: min(86vh, 780px); }
+.hero-text { align-self: center; padding: 56px 0 64px max(22px, calc((100vw - 1120px) / 2)); position: relative; z-index: 1; }
+.hero-icon { width: clamp(104px, 13vw, 184px); height: auto; margin: 0 0 2px -5%; }
+.mark { margin: 0; font-family: var(--display); font-weight: 800; text-transform: uppercase; line-height: 0.92; }
+.mark-sq { display: block; font-size: clamp(54px, 8.4vw, 118px); letter-spacing: -0.005em; background: var(--sq); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.mark-vt { display: block; font-size: clamp(19px, 2.95vw, 41px); letter-spacing: 0.4em; margin-top: 0.38em; color: #eceff4; white-space: nowrap; }
+.mark-vr { background: var(--vr); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero-lead { font-size: clamp(18px, 1.55vw, 21px); line-height: 1.5; max-width: 33em; margin-top: 30px; color: #d5dbe3; }
+.hero-go { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 26px; margin-top: 30px; }
+.hero-go a.more { font-weight: 600; color: #eceff4; text-underline-offset: 4px; }
+.hero-for { margin-top: 22px; font-size: 15px; color: #9aa6b4; }
+.hero-pic { position: relative; }
+.hero-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 34% 18%; }
+.hero-pic::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 26%; background: linear-gradient(90deg, var(--navy), rgba(13, 17, 23, 0)); z-index: 1; }
+
+/* ---- the tin: the board under the front wall's lowest line, as the game has it */
+.tin { position: sticky; top: 0; z-index: 10; background: #eceef0; border-bottom: 1px solid #d3d8dd; }
+.tin-in { display: flex; align-items: center; gap: 18px; min-height: 54px; }
+.tin-name { font: 800 15px/1 var(--display); letter-spacing: 0.13em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
+.tin-name b { color: var(--line); font-weight: 800; }
+.tin-by { font-size: 13px; color: var(--mute); padding-left: 16px; border-left: 2px solid var(--line); white-space: nowrap; }
+.tin nav { margin-left: auto; display: flex; align-items: center; gap: 4px; overflow-x: auto; }
+.tin nav a { font-size: 15px; text-decoration: none; padding: 8px 10px; white-space: nowrap; }
+.tin nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.tin nav a.tin-get { font: 800 14px/1 var(--display); color: #fff; background: var(--navy); padding: 11px 14px; border-radius: 4px; margin-left: 8px; }
+.tin nav a.tin-get:hover { text-decoration: none; background: #1b2430; }
+
+/* ---- on the wall */
+.part { padding: clamp(64px, 9vw, 112px) 0; }
+.trailer { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 12fr); gap: clamp(24px, 5vw, 64px); align-items: center; }
+.trailer video { width: 100%; background: var(--navy); }
+.trailer p.yt { margin-top: 22px; }
+.link { font-weight: 600; text-underline-offset: 4px; text-decoration-thickness: 2px; text-decoration-color: var(--line); }
+
+.feat { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 5vw, 64px); align-items: center; margin-top: clamp(48px, 7vw, 88px); }
+.feat:nth-of-type(even) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.feat:nth-of-type(even) .feat-pic { order: 2; }
+.feat-pic img { width: 100%; outline: 1px solid rgba(16, 24, 32, 0.14); outline-offset: -1px; }
+.feat p { margin-top: 14px; max-width: 46ch; }
+
+/* ---- the player, on the brand's ground */
+.play { background: var(--navy); color: #eceff4; }
+.play-in { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(28px, 6vw, 80px); align-items: center; }
+.play figure { margin: 0; }
+.play figure img { width: 100%; max-width: 380px; }
+.play figcaption { font-size: 14px; color: #9aa6b4; margin-top: 10px; max-width: 380px; }
+.play .lead { color: #c3cbd6; }
+.habits { list-style: none; padding: 0; margin: 34px 0 0; display: grid; gap: 18px; max-width: 56ch; }
+.habits li { padding-left: 20px; border-left: 4px solid var(--line); }
+.habits b { font-family: var(--display); font-weight: 800; display: block; font-size: 18px; }
+
+/* ---- the courts */
+.courts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 24px; margin-top: 44px; }
+.courts figure { margin: 0; }
+.courts figure.big { grid-column: span 2; grid-row: span 2; display: flex; flex-direction: column; }
+.courts figure.big img { flex: 1; object-fit: cover; min-height: 0; }
+.courts img { width: 100%; outline: 1px solid rgba(16, 24, 32, 0.14); outline-offset: -1px; }
+.courts figcaption { margin-top: 10px; font-size: 15px; color: var(--mute); }
+.courts figcaption b { font-family: var(--display); font-weight: 800; font-size: 18px; color: var(--ink); display: block; }
+
+/* ---- the details, the questions */
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(28px, 6vw, 72px); margin: 40px 0 0; }
+.facts div { padding: 22px 0; border-top: 1px solid #cfd5db; }
+.facts dt { font-family: var(--display); font-weight: 800; font-size: 19px; }
+.facts dd { margin: 6px 0 0; color: #323d49; }
+.asks { margin-top: 36px; max-width: 800px; border-bottom: 1px solid #cfd5db; }
+.asks details { border-top: 1px solid #cfd5db; }
+.asks summary { cursor: pointer; list-style: none; font-family: var(--display); font-weight: 800; font-size: 19px; padding: 20px 44px 20px 0; position: relative; }
+.asks summary::-webkit-details-marker { display: none; }
+.asks summary::after { content: "+"; position: absolute; right: 6px; top: 14px; font: 400 28px/1 var(--text); color: var(--line); }
+.asks details[open] summary::after { content: "\2212"; }
+.asks details p { padding: 0 0 22px; max-width: 64ch; color: #323d49; }
+
+/* ---- the floor: the short line across, the half-court line down from it, and the two boxes they make */
+.floor { position: relative; border-top: 8px solid var(--line); color: #2a1c05; background-color: var(--maple);
+  background-image: repeating-linear-gradient(90deg, rgba(110, 66, 12, 0.13) 0 1px, rgba(110, 66, 12, 0) 1px 92px), linear-gradient(180deg, #f9d899, #efbd70); }
+.floor::before { content: ""; position: absolute; left: calc(50% - 4px); top: 0; bottom: 0; width: 8px; background: var(--line); }
+.floor-in { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.floor-in > div { padding: clamp(56px, 8vw, 104px) 0; }
+.floor-in > div:first-child { padding-right: clamp(28px, 6vw, 80px); }
+.floor-in > div:last-child { padding-left: clamp(28px, 6vw, 80px); }
+.floor p { margin-top: 16px; max-width: 44ch; }
+.floor .get { margin-top: 28px; color: #fff; background: var(--navy); }
+.floor a.mail { font-weight: 700; }
+
+footer { background: var(--navy); color: #9aa6b4; font-size: 14px; padding: 36px 0 44px; }
+.foot { display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: baseline; }
+.foot a { color: #eceff4; text-underline-offset: 3px; }
+.foot .tee { margin-left: auto; font: 800 14px/1 var(--display); letter-spacing: 0.04em; }
+.fine { margin-top: 18px; max-width: 78ch; }
+
+@media (max-width: 860px) {
+  .hero-in { grid-template-columns: 1fr; min-height: 0; }
+  .hero-pic { order: -1; height: 62vw; max-height: 420px; }
+  .hero-pic img { object-position: 30% 12%; }
+  .hero-pic::before { inset: auto 0 0 0; width: auto; height: 34%; background: linear-gradient(0deg, var(--navy), rgba(13, 17, 23, 0)); }
+  .hero-text { padding: 8px 22px 48px; }
+  .tin-by { display: none; }
+  .trailer, .feat, .feat:nth-of-type(even), .play-in { grid-template-columns: 1fr; }
+  .feat:nth-of-type(even) .feat-pic { order: 0; }
+  .courts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .facts { grid-template-columns: 1fr; }
+  .floor::before { display: none; }
+  .floor-in { grid-template-columns: 1fr; }
+  .floor-in > div:first-child { padding-right: 0; padding-bottom: 40px; }
+  .floor-in > div:last-child { padding-left: 0; padding-top: 40px; border-top: 8px solid var(--line); }
+  .foot .tee { margin-left: 0; }
+}
+@media (max-width: 520px) {
+  .tin-in { gap: 8px; }
+  .tin nav a:not(.tin-get) { display: none; }
+  .courts { grid-template-columns: 1fr; }
+  .courts figure.big { grid-column: auto; grid-row: auto; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
-<body>
-<main>
-<div style="display:flex;justify-content:center;margin-bottom:12px"><div class="word"><span class="sq">SQUASH</span><span class="vr"><b>VR</b> TRAINER</span></div></div>
-<p class="tag">Squash practice in virtual reality, with a coach who feeds you the ball and tells you how you did.</p>
+<body id="top">
+<a class="skip" href="#trailer">Skip to the content</a>
 
-<h2>What's inside</h2>
-<ul>
-  <li><strong>A tutorial</strong> to get you started, with the coach.</li>
-  <li><strong>Five scored drills:</strong> nick shots, straight length, the front court, the back court and deception.</li>
-  <li><strong>Fight the coach:</strong> rallies against a coach who gets every good ball back, steps up from level 1 to 10 and dares you to play a boast, a nick or a lob for bonus points.</li>
-  <li><strong>Beginner mode:</strong> the ball slows down at the top of its bounce while you learn each shot.</li>
-  <li><strong>Your heart rate</strong> on the back wall, from a watch or chest strap over Bluetooth.</li>
-  <li><strong>Your progress</strong> in charts, over the week, the month or the year.</li>
-  <li><strong>Real squash physics</strong> on a 9.75 × 6.40 m court, and about 2 × 2 m of floor is enough.</li>
-</ul>
+<header class="hero">
+  <div class="hero-in">
+    <div class="hero-text">
+      <img class="hero-icon" src="squash-vr-trainer-logo.webp" width="400" height="400" alt="">
+      <h1 class="mark"><span class="mark-sq">Squash</span> <span class="mark-vt"><span class="mark-vr">VR</span> Trainer</span></h1>
+      <p class="hero-lead">Squash in VR for Meta Quest. Step onto a full-size court with a ball that plays like the real one, and a coach who feeds you every ball, rallies with you and rates each shot.</p>
+      <p class="hero-go"><a class="get" href="https://www.meta.com/experiences/squash-vr-trainer/1583295856939063/">Get it on the Meta Horizon Store</a> <a class="more" href="#trailer">Watch the trailer</a></p>
+      <p class="hero-for">For Meta Quest 3, Meta Quest 3S, Meta Quest Pro and Meta Quest 2.</p>
+    </div>
+    <div class="hero-pic"><img src="squash-vr-trainer-coach.webp" width="1150" height="1200" alt="Emma, the coach of Squash VR Trainer, on the Club court, with two more players on the court behind the glass" fetchpriority="high"></div>
+  </div>
+</header>
 
-<h2>Get it</h2>
-<p>Squash VR Trainer is for Meta Quest 3, Meta Quest 3S, Meta Quest Pro and Meta Quest 2, on the Meta Horizon Store.</p>
-
-<h2 id="support">Support</h2>
-<div class="box">
-<p>A question, a problem or an idea? Write to <a href="mailto:clavel.s@gmail.com">clavel.s@gmail.com</a>. Please tell us your headset model and the app's version (shown at the top of the in-game menu).</p>
+<div class="tin">
+  <div class="wrap tin-in">
+    <a class="tin-name" href="#top">Squash <b>VR</b> Trainer</a>
+    <span class="tin-by">by Sebastien Clavel</span>
+    <nav aria-label="On this page">
+      <a href="#trailer">Trailer</a>
+      <a href="#on-court">On court</a>
+      <a href="#courts">Courts</a>
+      <a href="#questions">Questions</a>
+      <a href="#support">Support</a>
+      <a class="tin-get" href="https://www.meta.com/experiences/squash-vr-trainer/1583295856939063/">Get it</a>
+    </nav>
+  </div>
 </div>
 
-<footer>Squash VR Trainer · made by Sebastien Clavel · <a href="privacy.html">Privacy policy</a></footer>
+<main>
+<section class="part" id="trailer">
+  <div class="wrap trailer">
+    <div>
+      <h2>See it played</h2>
+      <p class="lead">A minute and a half in the headset: the drills, the rallies against the coach, and the courts.</p>
+      <p class="yt"><a class="link" href="https://www.youtube.com/@SquashVRTrainer/shorts">More videos on YouTube</a></p>
+    </div>
+    <video controls playsinline preload="none" poster="squash-vr-trainer-trailer.jpg" width="1280" height="720" aria-label="Squash VR Trainer trailer">
+      <source src="squash-vr-trainer-trailer.mp4" type="video/mp4">
+      <a href="squash-vr-trainer-trailer.mp4">Download the trailer</a>
+    </video>
+  </div>
+</section>
+
+<section class="part" id="on-court" style="padding-top:0">
+  <div class="wrap">
+    <h2>What you do on court</h2>
+    <p class="lead">Squash VR Trainer is a training game. You play real squash shots with a real swing, and the game measures what the ball did.</p>
+
+    <article class="feat">
+      <div class="feat-pic"><img src="squash-vr-coach-feeds-you.webp" width="1200" height="800" loading="lazy" decoding="async" alt="The coach feeding a ball on the Club court, seen from the headset, with the drill's score on the wall"></div>
+      <div>
+        <h3>A coach who feeds you</h3>
+        <p>She feeds you drill after drill, calls each shot (&ldquo;Great drive!&rdquo;, &ldquo;Tin.&rdquo;) and tells you at the end what went well and what to work on. Emma and Zoe coach you from the start, and Maya joins after 40 drills or fights. Each has her own voice.</p>
+      </div>
+    </article>
+
+    <article class="feat">
+      <div class="feat-pic"><img src="squash-vr-every-shot-scored.webp" width="1200" height="364" loading="lazy" decoding="async" alt="The wall after a shot: 35 cm too high, 106 km/h, back to the T excellent"></div>
+      <div>
+        <h3>Every shot scored</h3>
+        <p>Five scored drills: nick shots, straight length, the front court, the back court and deception. Each shot earns 0 to 3 points, and the wall tells you by how many centimetres you missed, how fast the ball went and how well you got back to the T.</p>
+      </div>
+    </article>
+
+    <article class="feat">
+      <div class="feat-pic"><img src="squash-vr-fight-the-coach.webp" width="1200" height="800" loading="lazy" decoding="async" alt="The coach lunging to get a ball back during a rally on the Club court"></div>
+      <div>
+        <h3>Fight the coach</h3>
+        <p>Rallies against a coach who gets every good ball back. Play straight drives or straight drops, or a free fight where any shot goes. She raises her level from 1 to 20 as you go, and now and then dares you to play a boast, a nick or a lob for bonus points.</p>
+      </div>
+    </article>
+
+    <article class="feat">
+      <div class="feat-pic"><img src="squash-vr-tutorial-beginner-mode.webp" width="1200" height="800" loading="lazy" decoding="async" alt="The tutorial: the coach on the T, with the first lesson written on the wall"></div>
+      <div>
+        <h3>Start from scratch</h3>
+        <p>A tutorial sets you up. Beginner mode then slows the ball at the top of its bounce, at six speeds from a quarter to full speed. Before each drill the coach shows you where to stand, where to hit the ball and where it should land.</p>
+      </div>
+    </article>
+
+    <article class="feat">
+      <div class="feat-pic"><img src="squash-vr-heart-rate.webp" width="900" height="600" loading="lazy" decoding="async" alt="The back wall showing a heart rate of 163 beats a minute and its curve over the last five minutes"></div>
+      <div>
+        <h3>Your heart rate on the wall</h3>
+        <p>Wear a watch or chest strap that broadcasts your heart rate over Bluetooth, such as a Garmin watch or a Polar or Wahoo strap, and the back wall shows it as you play. Every drill and fight is saved, and History charts your scores and habits, from the last week to the last year.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="part play" id="on-your-feet">
+  <div class="wrap play-in">
+    <figure>
+      <img src="squash-vr-playing-at-home.webp" width="720" height="1280" loading="lazy" decoding="async" alt="A player in a Meta Quest headset swinging at home; above him, what he sees: his shot on its way to the front wall">
+      <figcaption>A drill at home. Top: the view in the headset.</figcaption>
+    </figure>
+    <div>
+      <h2>You play it on your feet</h2>
+      <p class="lead">You swing, lunge and recover for real. About 2 &times; 2 m of clear floor is enough: the court is lined up with your play area, so that you can reach each ball and get back to the T inside it.</p>
+      <ul class="habits">
+        <li><b>Back to the T</b> After each shot a ring on the floor shows where to go, and the game rates how far back you got before the next ball.</li>
+        <li><b>Eyes on the ball</b> It checks that you turned to watch the coach hit.</li>
+        <li><b>Wrist up</b> Before each hit it estimates whether your wrist was cocked, with the racquet head up. If it keeps dropping, the coach shows you the grip.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="part" id="courts">
+  <div class="wrap">
+    <h2>Six courts</h2>
+    <p class="lead">Club and the classic court are open from the start. Win the other four against the coach.</p>
+    <div class="courts">
+      <figure class="big"><img src="squash-vr-court-club.webp" width="960" height="640" loading="lazy" decoding="async" alt="The Club court of Squash VR Trainer"><figcaption><b>Club</b> A club court with a glass back wall, a lounge behind it and matches going on next door.</figcaption></figure>
+      <figure><img src="squash-vr-court-glass.webp" width="960" height="640" loading="lazy" decoding="async" alt="The Glass court of Squash VR Trainer"><figcaption><b>Glass</b> A show court with a blue floor, in a bright hall.</figcaption></figure>
+      <figure><img src="squash-vr-court-seaside.webp" width="960" height="640" loading="lazy" decoding="async" alt="The Seaside court of Squash VR Trainer"><figcaption><b>Seaside</b> A glass back wall onto a deck and the ocean.</figcaption></figure>
+      <figure><img src="squash-vr-court-neon.webp" width="960" height="640" loading="lazy" decoding="async" alt="The Neon court of Squash VR Trainer"><figcaption><b>Neon</b> Glowing pink lines and cyan light.</figcaption></figure>
+      <figure><img src="squash-vr-court-home.webp" width="960" height="640" loading="lazy" decoding="async" alt="The Home court of Squash VR Trainer"><figcaption><b>Home</b> A court in a house, with a gym behind the glass.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="part" id="details" style="padding-top:0">
+  <div class="wrap">
+    <h2>The details</h2>
+    <dl class="facts">
+      <div><dt>Real squash physics</dt><dd>A 9.75 &times; 6.40 m court, the tin, the nicks and spin. The ball plays like a warm double yellow, and you can switch to a single yellow, red or blue dot ball.</dd></div>
+      <div><dt>Free practice</dt><dd>Eleven kinds of feed, or toss the ball for yourself, for as long as you like, with no score kept.</dd></div>
+      <div><dt>Your racquet, your way</dt><dd>Adjust the grip, the angle and the distance from your hand. A hit assist helps you meet the ball.</dd></div>
+      <div><dt>Smooth</dt><dd>Up to 120 frames a second, or 144 on Meta Quest 3 if you choose it. On Meta Quest 2 it runs at 90.</dd></div>
+      <div><dt>Small rooms</dt><dd>Slide the court under you with the stick, and shorten the walk back to the T in the settings.</dd></div>
+      <div><dt>Private</dt><dd>No accounts, no ads, no analytics and no in-app purchases. The game has no internet access: your settings and training history stay on your headset.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="part" id="questions" style="padding-top:0">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <div class="asks">
+      <details><summary>Is there a VR squash game for Meta Quest?</summary><p>Yes. Squash VR Trainer is a squash training game for Meta Quest 3, Meta Quest 3S, Meta Quest Pro and Meta Quest 2, sold on the Meta Horizon Store. You play it with the headset's two controllers: one is your racquet.</p></details>
+      <details><summary>How much room do I need?</summary><p>About 2 &times; 2 m of clear floor. With about 3 m across you can walk all the way back to the T. Keep the headset's boundary on, because you will swing hard.</p></details>
+      <details><summary>Do I need to play squash already?</summary><p>No. The tutorial and Beginner mode teach each shot with a slower ball, and the coach demonstrates before you try. If you already play, the scored drills and the higher fight levels are there to test you.</p></details>
+      <details><summary>Is it a workout?</summary><p>As much as you make it one: you swing, lunge and move back to the T for real. Connect a heart-rate watch or chest strap and your heart rate shows on the back wall.</p></details>
+      <details><summary>Can I play against other people?</summary><p>No. It is a single-player training game: you train and rally with the coach.</p></details>
+      <details><summary>Does the game have accounts, ads or tracking?</summary><p>No. It has no accounts, no ads, no analytics and no in-app purchases, and it has no internet access. Your settings and training history stay on your headset, and nothing is sent to us or to anyone else. The <a class="link" href="privacy.html">privacy policy</a> has the details.</p></details>
+      <details><summary>How much does it cost?</summary><p>It is a one-time purchase on the Meta Horizon Store: US$19.99 in the United States when this page was written. The store shows the price in your currency.</p></details>
+    </div>
+  </div>
+</section>
 </main>
+
+<section class="floor" aria-label="Get the game, and support">
+  <div class="wrap floor-in">
+    <div>
+      <h2>Step onto the court</h2>
+      <p>Squash VR Trainer is on the Meta Horizon Store, for Meta Quest 3, Meta Quest 3S, Meta Quest Pro and Meta Quest 2.</p>
+      <a class="get" href="https://www.meta.com/experiences/squash-vr-trainer/1583295856939063/">Get it on the Meta Horizon Store</a>
+    </div>
+    <div id="support">
+      <h2>Support</h2>
+      <p>A question, a problem or an idea? Write to <a class="mail" href="mailto:clavel.s@gmail.com">clavel.s@gmail.com</a>. Please include your headset model and the app's version, shown at the top of the in-game menu.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <span>Squash VR Trainer is made by Sebastien Clavel.</span>
+      <a href="privacy.html">Privacy policy</a>
+      <a href="https://www.youtube.com/@SquashVRTrainer/shorts">YouTube</a>
+      <a href="https://www.meta.com/experiences/squash-vr-trainer/1583295856939063/">Meta Horizon Store</a>
+      <a class="tee" href="#top">Back to the T</a>
+    </div>
+    <p class="fine">Meta Quest and Meta Horizon are trademarks of Meta Platforms, Inc. Squash VR Trainer is an independent game and is not affiliated with Meta.</p>
+  </div>
+</footer>
 </body>
 </html>
