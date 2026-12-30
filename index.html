@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Squash VR Trainer: squash in VR for Meta Quest</title>
-<meta name="description" content="A VR squash game for Meta Quest 3, 3S, Pro and 2. A full-size court, real ball physics, and a coach who feeds you, rallies with you and rates every shot.">
+<meta name="description" content="A VR squash game for Meta Quest 3, 3S, Pro and 2. Real ball physics, 100 challenge levels, and a coach who feeds you, rallies with you and rates every shot.">
 <link rel="canonical" href="https://squashvrtrainer.com/">
 <meta name="theme-color" content="#0d1117">
 <link rel="icon" type="image/png" href="favicon.png">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Squash VR Trainer">
 <meta property="og:title" content="Squash VR Trainer: squash in VR for Meta Quest">
-<meta property="og:description" content="A full-size court, real ball physics, and a coach who feeds you, rallies with you and rates every shot.">
+<meta property="og:description" content="A full-size court, real ball physics, 100 challenge levels, and a coach who feeds you, rallies with you and rates every shot.">
 <meta property="og:url" content="https://squashvrtrainer.com/">
 <meta property="og:image" content="https://squashvrtrainer.com/squash-vr-trainer.jpg">
 <meta property="og:image:width" content="1200">
@@ -26,7 +26,7 @@
  "@type": "VideoGame",
  "name": "Squash VR Trainer",
  "url": "https://squashvrtrainer.com/",
- "description": "A VR squash game for Meta Quest 3, 3S, Pro and 2. A full-size court, real ball physics, and a coach who feeds you, rallies with you and rates every shot.",
+ "description": "A VR squash game for Meta Quest 3, 3S, Pro and 2. Real ball physics, 100 challenge levels, and a coach who feeds you, rallies with you and rates every shot.",
  "image": "https://squashvrtrainer.com/squash-vr-trainer.jpg",
  "genre": [
   "Sports",
@@ -137,7 +137,7 @@ p { margin: 0; }
 
 /* ---- on the wall */
 .part { padding: clamp(64px, 9vw, 112px) 0; }
-.films { display: grid; grid-template-columns: minmax(0, 256fr) minmax(0, 81fr); gap: 24px; margin-top: 36px; }
+.films { display: grid; grid-template-columns: minmax(0, 256fr) repeat(2, minmax(0, 81fr)); gap: 24px; margin-top: 36px; }
 .films figure { margin: 0; }
 .films video, .films iframe { display: block; width: 100%; height: auto; border: 0; background: var(--navy); }
 .films video { aspect-ratio: 16 / 9; }
@@ -150,6 +150,15 @@ p { margin: 0; }
 .feat:nth-of-type(even) .feat-pic { order: 2; }
 .feat-pic img { width: 100%; outline: 1px solid rgba(16, 24, 32, 0.14); outline-offset: -1px; }
 .feat p { margin-top: 14px; max-width: 46ch; }
+
+/* ---- the challenges' ten stages: down one side, then down the other */
+.stages-top { margin-top: clamp(56px, 7vw, 88px); }
+.stages { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(5, auto); grid-auto-flow: column; gap: 0 clamp(28px, 6vw, 72px); }
+.stages li { display: grid; grid-template-columns: 5em minmax(0, 1fr); gap: 0 14px; padding: 18px 0 20px; border-top: 1px solid #cfd5db; }
+.stages .at { font: 800 16px/1.7 var(--display); color: var(--line); white-space: nowrap; }
+.stages b { display: block; font: 800 19px/1.4 var(--display); }
+.stages p { color: #323d49; }
+.stages .won { margin-top: 2px; font-size: 15px; font-weight: 600; color: var(--mute); }
 
 /* ---- the player, on the brand's ground */
 .play { background: var(--navy); color: #eceff4; }
@@ -202,6 +211,10 @@ footer { background: var(--navy); color: #9aa6b4; font-size: 14px; padding: 36px
 .foot .tee { margin-left: auto; font: 800 14px/1 var(--display); letter-spacing: 0.04em; }
 .fine { margin-top: 18px; max-width: 78ch; }
 
+@media (max-width: 1130px) {          /* the two shorts under the trailer (YouTube: a player is 200 px wide at least) */
+  .films { grid-template-columns: repeat(2, minmax(0, 300px)) minmax(0, 1fr); }
+  .films figure:first-child { grid-column: 1 / -1; }
+}
 @media (max-width: 960px) { .tin-by { display: none; } }
 @media (max-width: 860px) {
   .hero-in { grid-template-columns: 1fr; min-height: 0; }
@@ -209,11 +222,11 @@ footer { background: var(--navy); color: #9aa6b4; font-size: 14px; padding: 36px
   .hero-pic img { object-position: 30% 12%; }
   .hero-pic::before { inset: auto 0 0 0; width: auto; height: 34%; background: linear-gradient(0deg, var(--navy), rgba(13, 17, 23, 0)); }
   .hero-text { padding: 8px 22px 48px; }
-  .films, .feat, .feat:nth-of-type(even), .play-in { grid-template-columns: 1fr; }
-  .films iframe { max-width: 360px; }
+  .feat, .feat:nth-of-type(even), .play-in { grid-template-columns: 1fr; }
   .feat:nth-of-type(even) .feat-pic { order: 0; }
   .courts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .facts { grid-template-columns: 1fr; }
+  .stages { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; }
   .floor::before { display: none; }
   .floor-in { grid-template-columns: 1fr; }
   .floor-in > div:first-child { padding-right: 0; padding-bottom: 40px; }
@@ -223,6 +236,8 @@ footer { background: var(--navy); color: #9aa6b4; font-size: 14px; padding: 36px
 @media (max-width: 520px) {
   .tin-in { gap: 8px; }
   .tin nav a:not(.tin-get) { display: none; }
+  .films { grid-template-columns: 1fr; }
+  .films iframe { max-width: 360px; }
   .courts { grid-template-columns: 1fr; }
   .courts figure.big { grid-column: auto; grid-row: auto; }
 }
@@ -251,6 +266,7 @@ footer { background: var(--navy); color: #9aa6b4; font-size: 14px; padding: 36px
     <span class="tin-by">by Sebastien Clavel</span>
     <nav aria-label="On this page">
       <a href="#trailer">Trailer</a>
+      <a href="#challenges">Challenges</a>
       <a href="#on-court">On court</a>
       <a href="#courts">Courts</a>
       <a href="#questions">Questions</a>
@@ -277,7 +293,48 @@ footer { background: var(--navy); color: #9aa6b4; font-size: 14px; padding: 36px
         <iframe src="https://www.youtube-nocookie.com/embed/JtNYDXyRy7s?rel=0&amp;playsinline=1" title="Squash nick shot drills in Squash VR Trainer" width="360" height="640" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe>
         <figcaption><a class="link" href="https://www.youtube.com/shorts/JtNYDXyRy7s">Nick shot drills</a></figcaption>
       </figure>
+      <figure>
+        <iframe src="https://www.youtube-nocookie.com/embed/GytL4zc3los?rel=0&amp;playsinline=1" title="Squash front court drills in Squash VR Trainer" width="360" height="640" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe>
+        <figcaption><a class="link" href="https://www.youtube.com/shorts/GytL4zc3los">Front court drills</a></figcaption>
+      </figure>
     </div>
+  </div>
+</section>
+
+<section class="part" id="challenges" style="padding-top:0">
+  <div class="wrap">
+    <h2>100 challenge levels</h2>
+    <p class="lead">A complete squash course, from your first rally to the full drills. You play the levels in order, each a little harder than the last, and unlock new courts, a new coach and new looks for her on the way.</p>
+
+    <article class="feat">
+      <div class="feat-pic"><img src="squash-vr-challenge-coach.webp" width="1200" height="800" loading="lazy" decoding="async" alt="The coach presenting a challenge on the Club court; the wall behind her reads: Level 2, Forehand drives, shot 1 of 8, goal 0 of 5 points"></div>
+      <div>
+        <h3>First, a word from the coach</h3>
+        <p>Every level opens with something new about squash: why the T matters, how to give a crosscourt width, when to volley. She then explains each challenge before you play it, out loud and in writing on the wall. In the first 20 levels she also shows you each new shot.</p>
+      </div>
+    </article>
+
+    <article class="feat">
+      <div class="feat-pic"><img src="squash-vr-challenge-levels.webp" width="1200" height="864" loading="lazy" decoding="async" alt="The Challenges page of the menu: levels 21 to 30, with 23 of the 100 levels done, and the challenges and goals of level 24"></div>
+      <div>
+        <h3>Reach the goal, move on</h3>
+        <p>A level is two to five challenges, on your forehand and your backhand: a set of drives, a rally with the coach, a return of serve. Reach the goal and the next one starts by itself. Miss it and you try again, and what you have passed stays passed. The first levels take about three minutes, the last ones about a quarter of an hour.</p>
+      </div>
+    </article>
+
+    <h3 class="stages-top">Ten stages, and what they unlock</h3>
+    <ol class="stages">
+      <li><span class="at">1 to 10</span><div><b>First shots</b><p>Every basic shot, one per level, on your forehand and your backhand.</p><p class="won">Level 10: the Seaside court</p></div></li>
+      <li><span class="at">11 to 20</span><div><b>Every corner</b><p>The same shots, harder to reach, and the first good habits.</p><p class="won">Level 15: the Chrome coach style</p><p class="won">Level 20: the Glass coach style</p></div></li>
+      <li><span class="at">21 to 30</span><div><b>Solid basics</b><p>Tight drives, straight rallies and returns of serve, with stricter marks.</p><p class="won">Level 25: Maya, the third coach</p></div></li>
+      <li><span class="at">31 to 40</span><div><b>Repetition and consistency</b><p>Longer sets: the same shot again and again, without mistakes.</p><p class="won">Level 40: the Neon court</p></div></li>
+      <li><span class="at">41 to 50</span><div><b>The volley</b><p>Taking the ball early, holding the T, and the first nicks.</p></div></li>
+      <li><span class="at">51 to 60</span><div><b>The front court</b><p>Drops, drives, crosscourts, lobs and nicks off a drop or a boast.</p><p class="won">Level 55: the Neon coach style</p></div></li>
+      <li><span class="at">61 to 70</span><div><b>The back corners</b><p>Getting out of the corner, then attacking from it.</p><p class="won">Level 70: the Home court</p></div></li>
+      <li><span class="at">71 to 80</span><div><b>Finishing</b><p>Nicks and kills, and when to play them.</p></div></li>
+      <li><span class="at">81 to 90</span><div><b>Deception and tactics</b><p>Hiding your shot, moving the coach around, playing under pressure.</p><p class="won">Level 85: the Hologram coach style</p></div></li>
+      <li><span class="at">91 to 100</span><div><b>The complete player</b><p>The full drills, long rallies, everything together.</p><p class="won">Level 100: the Glass court</p></div></li>
+    </ol>
   </div>
 </section>
 
@@ -290,7 +347,7 @@ footer { background: var(--navy); color: #9aa6b4; font-size: 14px; padding: 36px
       <div class="feat-pic"><img src="squash-vr-coach-feeds-you.webp" width="1200" height="800" loading="lazy" decoding="async" alt="The coach feeding a ball on the Club court, seen from the headset, with the drill's score on the wall"></div>
       <div>
         <h3>A coach who feeds you</h3>
-        <p>She feeds you drill after drill, calls each shot (&ldquo;Great drive!&rdquo;, &ldquo;Tin.&rdquo;) and tells you at the end what went well and what to work on. Emma and Zoe coach you from the start, and Maya joins after 40 drills or fights. Each has her own voice.</p>
+        <p>She feeds you drill after drill, calls each shot (&ldquo;Great drive!&rdquo;, &ldquo;Tin.&rdquo;) and tells you at the end what went well and what to work on. Emma and Zoe coach you from the start, and Maya joins at level 25 of the <a class="link" href="#challenges">challenges</a>. Each has her own voice.</p>
       </div>
     </article>
 
@@ -314,7 +371,7 @@ footer { background: var(--navy); color: #9aa6b4; font-size: 14px; padding: 36px
       <div class="feat-pic"><img src="squash-vr-tutorial-beginner-mode.webp" width="1200" height="800" loading="lazy" decoding="async" alt="The tutorial: the coach on the T, with the first lesson written on the wall"></div>
       <div>
         <h3>Start from scratch</h3>
-        <p>A tutorial sets you up. Beginner mode then slows the ball at the top of its bounce, at six speeds from a quarter to full speed. Before each drill the coach shows you where to stand, where to hit the ball and where it should land.</p>
+        <p>A tutorial sets you up and leads into the first challenge. For more time on the ball, Beginner mode slows it at the top of its bounce, at six speeds from a quarter to full speed. Before each of its drills the coach shows you where to stand, where to hit the ball and where it should land.</p>
       </div>
     </article>
 
@@ -349,13 +406,13 @@ footer { background: var(--navy); color: #9aa6b4; font-size: 14px; padding: 36px
 <section class="part" id="courts">
   <div class="wrap">
     <h2>Six courts</h2>
-    <p class="lead">Club and the classic court are open from the start. Win the other four against the coach.</p>
+    <p class="lead">Club and the classic court are open from the start. The <a class="link" href="#challenges">challenges</a> unlock the other four.</p>
     <div class="courts">
       <figure class="big"><img src="squash-vr-court-club.webp" width="960" height="640" loading="lazy" decoding="async" alt="The Club court of Squash VR Trainer"><figcaption><b>Club</b> A club court with a glass back wall, a lounge behind it and matches going on next door.</figcaption></figure>
-      <figure><img src="squash-vr-court-glass.webp" width="960" height="640" loading="lazy" decoding="async" alt="The Glass court of Squash VR Trainer"><figcaption><b>Glass</b> A show court with a blue floor, in a bright hall.</figcaption></figure>
-      <figure><img src="squash-vr-court-seaside.webp" width="960" height="640" loading="lazy" decoding="async" alt="The Seaside court of Squash VR Trainer"><figcaption><b>Seaside</b> A glass back wall onto a deck and the ocean.</figcaption></figure>
-      <figure><img src="squash-vr-court-neon.webp" width="960" height="640" loading="lazy" decoding="async" alt="The Neon court of Squash VR Trainer"><figcaption><b>Neon</b> Glowing pink lines and cyan light.</figcaption></figure>
-      <figure><img src="squash-vr-court-home.webp" width="960" height="640" loading="lazy" decoding="async" alt="The Home court of Squash VR Trainer"><figcaption><b>Home</b> A court in a house, with a gym behind the glass.</figcaption></figure>
+      <figure><img src="squash-vr-court-glass.webp" width="960" height="640" loading="lazy" decoding="async" alt="The Glass court of Squash VR Trainer"><figcaption><b>Glass</b> A show court with a blue floor, in a bright hall. Unlocks at level 100.</figcaption></figure>
+      <figure><img src="squash-vr-court-seaside.webp" width="960" height="640" loading="lazy" decoding="async" alt="The Seaside court of Squash VR Trainer"><figcaption><b>Seaside</b> A glass back wall onto a deck and the ocean. Unlocks at level 10.</figcaption></figure>
+      <figure><img src="squash-vr-court-neon.webp" width="960" height="640" loading="lazy" decoding="async" alt="The Neon court of Squash VR Trainer"><figcaption><b>Neon</b> Glowing pink lines and cyan light. Unlocks at level 40.</figcaption></figure>
+      <figure><img src="squash-vr-court-home.webp" width="960" height="640" loading="lazy" decoding="async" alt="The Home court of Squash VR Trainer"><figcaption><b>Home</b> A court in a house, with a gym behind the glass. Unlocks at level 70.</figcaption></figure>
     </div>
   </div>
 </section>
@@ -380,7 +437,8 @@ footer { background: var(--navy); color: #9aa6b4; font-size: 14px; padding: 36px
     <div class="asks">
       <details><summary>Is there a VR squash game for Meta Quest?</summary><p>Yes. Squash VR Trainer is a squash training game for Meta Quest 3, Meta Quest 3S, Meta Quest Pro and Meta Quest 2, sold on the Meta Horizon Store. You play it with the headset's two controllers: one is your racquet.</p></details>
       <details><summary>How much room do I need?</summary><p>At least 2 &times; 2 m. With about 3 m across you can walk all the way back to the T. Keep the headset's boundary on, because you will swing hard.</p></details>
-      <details><summary>Do I need to play squash already?</summary><p>No. The tutorial and Beginner mode teach each shot with a slower ball, and the coach demonstrates before you try. If you already play, the scored drills and the higher fight levels are there to test you.</p></details>
+      <details><summary>Do I need to play squash already?</summary><p>No. The first 20 challenge levels are for beginners: the coach shows each new shot before you try it, and the marks are generous. Beginner mode teaches the shots with a slower ball. If you already play, the scored drills, the higher fight levels and the later challenges are there to test you.</p></details>
+      <details><summary>Do I have to play the challenges in order?</summary><p>Yes. Everybody starts at level 1, and each level opens the next. The drills, the fights and free practice do not wait for them: get five balls back to the coach in the first challenge, and they are all open.</p></details>
       <details><summary>Is it a workout?</summary><p>As much as you make it one: you swing, lunge and move back to the T for real. Connect a heart-rate watch or chest strap and your heart rate shows on the back wall.</p></details>
       <details><summary>Can I play against other people?</summary><p>No. It is a single-player training game: you train and rally with the coach.</p></details>
       <details><summary>Does the game have accounts, ads or tracking?</summary><p>No. It has no accounts, no ads, no analytics and no in-app purchases, and it has no internet access. Your settings and training history stay on your headset, and nothing is sent to us or to anyone else. The <a class="link" href="privacy.html">privacy policy</a> has the details.</p></details>
